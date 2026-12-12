@@ -1,16 +1,268 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Website</title>
-  <style>
-    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }
-    h1 { color: #1F3A5F; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King Ruddy | Preye_Emmanuel | Writing and Roleplay</title>
+<meta name="description" content="King Ruddy writes novels, stories, lore and reports, and plays roleplay games as Preye_Emmanuel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burg: #6D0F2B;
+    --burg-deep: #470A1C;
+    --white: #FFFFFF;
+    --cold: #E9ECF1;
+    --silver: #C3C9D3;
+    --gold-solid: #D4AF37;
+    --gold: linear-gradient(110deg, #8F6B10 0%, #E8C65A 22%, #FFF3B8 40%, #D4AF37 58%, #9C7412 80%, #F1D470 100%);
+    --ink: #1E2330;
+    --muted: #596273;
+    --head: "Bricolage Grotesque", "Segoe UI", Arial, sans-serif;
+    --text: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 8px; }
+  body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--text); font-size: 1.08rem; line-height: 1.7; }
+  a { color: var(--burg); }
+  a:focus-visible { outline: 3px solid var(--silver); outline-offset: 2px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+  p { margin: 0 0 14px; max-width: 36em; }
+
+  /* top bar */
+  header.top { background: var(--burg-deep); padding: 16px 0; border-bottom: 4px solid; border-image: var(--gold) 1; }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .brand { font-family: var(--head); font-weight: 800; font-size: 1.2rem; color: var(--gold-solid); background: var(--gold); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+  nav { display: flex; gap: 18px; font-family: var(--head); font-weight: 500; font-size: 0.98rem; }
+  nav a { color: var(--silver); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+  nav a:hover { color: var(--white); border-bottom-color: var(--gold-solid); }
+
+  /* bands */
+  .band { padding: 40px 0; }
+  .band.white { background: var(--white); }
+  .band.cold { background: var(--cold); border-top: 1px solid var(--silver); border-bottom: 1px solid var(--silver); }
+  .band.dark { background: var(--burg); color: var(--white); }
+  .band.dark a { color: var(--white); }
+  .band.dark { border-top: 4px solid; border-image: var(--gold) 1; }
+  .hero-band { background: var(--burg); color: var(--white); padding: 48px 0 44px; border-bottom: 5px solid; border-image: var(--gold) 1; }
+
+  h1 { font-family: var(--head); font-weight: 800; font-size: clamp(2.6rem, 11vw, 4.4rem); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 16px; color: var(--white); }
+  .lede { font-size: 1.22rem; color: #E3E6EC; margin: 0 0 30px; max-width: 34em; }
+
+  .sheet { background: var(--white); color: var(--ink); border: 0; border-top: 5px solid; border-image: var(--gold) 1; border-radius: 0; box-shadow: 7px 7px 0 var(--burg-deep); padding: 18px 20px; margin: 0 7px 7px 0; }
+  .sheet h2 { font-family: var(--head); font-size: 1.05rem; color: var(--burg); margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--silver); }
+  .sheet dl { margin: 0; display: grid; grid-template-columns: 8.2rem 1fr; gap: 8px 14px; font-size: 1rem; line-height: 1.45; }
+  .sheet dt { font-family: var(--head); font-weight: 700; color: var(--muted); }
+  .sheet dd { margin: 0; }
+
+  h2.sec { font-family: var(--head); font-weight: 800; font-size: 1.8rem; letter-spacing: -0.01em; margin: 0 0 14px; color: var(--burg); }
+  h2.sec::after { content: ""; display: block; width: 64px; height: 5px; background: var(--gold); margin-top: 8px; }
+  .band.dark h2.sec { color: var(--white); }
+  .band.dark p { color: #E3E6EC; }
+
+  /* writing pieces */
+  article.piece { border-bottom: 1px solid var(--silver); padding: 24px 0; }
+  article.piece:last-of-type { border-bottom: 0; }
+  article.piece header .t { display: block; font-family: var(--head); font-weight: 800; font-size: 1.4rem; line-height: 1.25; color: var(--ink); }
+  article.piece header .meta { display: block; color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+  article.piece .body { margin-top: 14px; padding-left: 14px; border-left: 4px solid; border-image: var(--gold) 1; }
+  article.piece .body p { margin: 0 0 14px; }
+  article.piece .body ul { margin: 0 0 14px; padding-left: 20px; max-width: 36em; }
+  article.piece .body li { margin-bottom: 6px; }
+  article.piece .body h4 { font-family: var(--head); font-size: 1.05rem; margin: 20px 0 8px; color: var(--burg); }
+
+  /* roleplay card */
+  .cast { display: grid; gap: 14px; }
+  .char { background: var(--white); border-left: 5px solid var(--gold-solid); border-top: 1px solid var(--silver); border-right: 1px solid var(--silver); border-bottom: 1px solid var(--silver); padding: 16px 18px; border-radius: 0; }
+  .char h3 { font-family: var(--head); font-size: 1.15rem; margin: 0 0 4px; color: var(--burg); }
+  .char p { margin: 0; font-size: 1rem; line-height: 1.55; }
+
+  footer { background: var(--burg-deep); color: var(--silver); padding: 24px 0 36px; font-size: 0.95rem; border-top: 4px solid; border-image: var(--gold) 1; }
+
+  @media (max-width: 420px) {
+    .sheet dl { grid-template-columns: 1fr; gap: 2px; }
+    .sheet dd { margin-bottom: 8px; }
+  }
+</style>
 </head>
 <body>
-  <h1>Welcome to my site</h1>
-  <p>Make haste and explore the world of KING RUDDY.</p>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">King Ruddy</a>
+    <nav aria-label="Main">
+      <a href="#writing">Writing</a>
+      <a href="#roleplay">Roleplay</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+    <div class="band hero-band"><div class="wrap">
+    <div class="hero">
+      <h1>I write stories and play them out.</h1>
+      <p class="lede">Writer and roleplay gamer. I build characters, write their lore, and bring them to life on roleplay servers.</p>
+
+      <div class="sheet">
+        <h2>Character sheet</h2>
+        <dl>
+          <dt>Writer name</dt><dd>King Ruddy</dd>
+          <dt>Gaming name</dt><dd>Preye_Emmanuel</dd>
+          <dt>Class</dt><dd>Writer and roleplayer</dd>
+          <dt>Main arena</dt><dd>Mobile roleplay servers</dd>
+          <dt>Specialty</dt><dd>Novels, characters, lore and storylines</dd>
+          <dt>Currently</dt><dd>Writing new stories and building characters</dd>
+        </dl>
+      </div>
+    </div>
+    </div></div>
+
+    <section id="writing" class="band white"><div class="wrap">
+      <h2 class="sec">Writing</h2>
+      <p>Novels, short stories, roleplay lore, articles and courses. Everything is here to read.</p>
+
+      <article class="piece">
+        <header><span class="t">The Night the Bells Stopped</span><span class="meta">Short story: fantasy, crime and suspense</span></header>
+        <div class="body">
+          <p>At midnight the bells of the Ember Tower stopped ringing, and Captain Imara Voss understood that the city of Valdrith had until dawn.</p>
+          <p>For three hundred years those bells had fed the Wardflame, the pale fire that kept the Hollow Things beyond the walls. Now they hung silent. In the tower's high window, where the Heartstone should have glowed, there was only black.</p>
+          <p>Young Watchman Tunde reached her at a run, soot streaked across his face. "Captain, the vault is open. No broken locks, no force. Someone walked in with a key."</p>
+          <p>"Whose key?"</p>
+          <p>Tunde swallowed. "Quartermaster Dorran's."</p>
+          <p>Imara said nothing. Dorran had stood beside her through two winters of fever and one failed uprising. She would have trusted him with her life. Somewhere beneath that old trust, a small cold voice whispered that only a man she trusted could have walked in unchallenged.</p>
+          <p>There was no time for grief. In the square below, forty members of the Night Watch waited, half of them barely trained and all of them afraid. Beyond the lamplight, the fog had begun to move in ways fog should not.</p>
+          <p>"Listen to me," she called, and her voice carried farther than she expected. "The Heartstone is gone and the Hollow are coming. I won't lie to you. Some of us may not see the morning. But I will never send you anywhere I won't go first. Torches on the walls. Archers on the rooftops. Everyone else, with me."</p>
+          <p>Nobody cheered. Nobody ran either. It was enough.</p>
+          <p>The trail ended where all of Valdrith's secrets did, on Cinder Row. Past the third lamppost, where no flame is ever carried, a single lantern burned. Beneath it stood the Magpie, the crime lord who bought what no one should sell, turning the Heartstone over in his ringed fingers. It pulsed in his palm like a trapped heartbeat.</p>
+          <p>"Captain," he said pleasantly. "You're early. I was told the Watch would be too busy dying."</p>
+          <p>Dorran stepped out of the shadows, pale and shaking, sword half drawn. "He has my daughter, Imara. He gave me a day."</p>
+          <p>She might have raised her blade. Instead she held out her open hand. "Then you should have come to me. Stand with us now, and we finish this together."</p>
+          <p>The Magpie's men burst from every doorway at once. Steel rang on steel. Imara took a blade across the forearm and answered with elbow, boot and the flat of her sword, until the narrow street was nothing but noise and sparks. A knife flew for her back. Dorran threw himself in front of it, and went down with a gasp.</p>
+          <p>"Go," he whispered. "Take it back."</p>
+          <p>The Magpie bolted up a drainpipe and fled across the rooftops with the Heartstone clutched to his chest. Imara went after him over slick tiles and a gap that should have been impossible. He was almost clear when an arrow hissed out of the fog and pinned his cloak to a chimney. Tunde, who had never once hit a target in training, lowered his bow with shaking hands.</p>
+          <p>The stone slipped free. Imara dived and caught it a handspan above the street.</p>
+          <p>The run back to the tower was the longest of her life. The Hollow had reached the gates, and the Watch had formed a ragged line across the bridge, shields locked, torches blazing. They did not break. When Imara finally climbed the last of the three hundred steps and pressed the Heartstone into its cradle, light poured out across Valdrith like the sun arriving early. Far below, Tunde hauled on the great rope, and the bells began to ring.</p>
+          <p>By dawn the Hollow were gone. Dorran lived, bandaged and ashamed, and Sergeant Ayo reported that his daughter had been found hours earlier in the Magpie's cellar, safe and furious about the noise. Imara had sent the squad before she ever left the square.</p>
+          <p>It was only later, reading the Magpie's captured ledger, that she found the name that chilled her. Someone had given Dorran the key to the vault, and that someone sat on the Council.</p>
+          <p>The bells were ringing again. But as the Council filed onto the tower balcony to applaud the Watch, smiling and silver-robed, Imara found herself wondering which of them had been waiting for the bells to stop.</p>
+        </div>
+      </article>
+
+      <article class="piece">
+        <header><span class="t">How Cinder Row Got Its Name</span><span class="meta">Roleplay lore</span></header>
+        <div class="body">
+          <p>Every city has a street everyone avoids and nobody can explain. In ours, that street is Cinder Row.</p>
+          <p>The old records say it was once called Weaver's Lane, home to cloth merchants and dyers. Then, in the dry season of the founding year, a warehouse fire spread faster than the bucket lines could stop it. By morning the whole lane was ash, and the survivors refused to rebuild under the old name.</p>
+          <p>They rebuilt anyway, because the lane sat on the only road to the harbour. But the name stuck to the soot-stained stones, and Cinder Row it became.</p>
+          <p>Today the street is known for night markets, quiet deals, and a rule older than the city charter: nobody carries a naked flame past the third lamppost. Newcomers laugh at it. Locals never do.</p>
+          <p>Citizens say the fire was an accident. The old families say otherwise, and they have never said who they blame.</p>
+        </div>
+      </article>
+
+      <article class="piece">
+        <header><span class="t">What Makes a Good Roleplay Admin</span><span class="meta">Article</span></header>
+        <div class="body">
+          <p>A server can have great scripts, a beautiful map and hundreds of players, and still fall apart because of its admins. Having played both as a citizen and as an admin, this is what I think matters most.</p>
+          <p><strong>Be fair first.</strong> Players forgive strict rules faster than they forgive uneven ones. If a rule applies to a new player, it applies to a friend of the staff too.</p>
+          <p><strong>Explain your decisions.</strong> A short, calm reason turns a complaint into understanding. Silence turns it into a rumour.</p>
+          <p><strong>Protect the story.</strong> Not every problem needs a ban. Sometimes the best fix is helping two players find a scene that works for both, so the roleplay continues instead of stopping.</p>
+          <p><strong>Stay a player at heart.</strong> The admins who last are the ones who still remember what it feels like to be on the other side of the ticket.</p>
+          <p>Good admins are not the loudest voices on a server. They are the reason everyone else gets to enjoy the game.</p>
+        </div>
+      </article>
+      <article class="piece">
+        <header><span class="t">COC 101: Administrator Code of Conduct</span><span class="meta">Course</span></header>
+        <div class="body">
+          <p>COC 101 is the training course I wrote for administrators of online game and roleplay servers. It sets out the standards of behaviour, responsibility and professionalism expected of every staff rank, from trial admin to management, on the game server, Discord, forums and any related platform.</p>
+          <p>Admins are not above the rules. Admins are the standard the community measures itself against.</p>
+
+          <h4>The seven core principles</h4>
+          <ul>
+            <li><strong>Fairness:</strong> apply rules equally to everyone, including friends, staff and high-ranking players.</li>
+            <li><strong>Integrity:</strong> never abuse powers for personal gain, revenge or favouritism.</li>
+            <li><strong>Respect:</strong> treat every player with courtesy, even when punishing them.</li>
+            <li><strong>Accountability:</strong> own your decisions and mistakes. Every action must be explainable and logged.</li>
+            <li><strong>Professionalism:</strong> represent the server well, in and out of game.</li>
+            <li><strong>Confidentiality:</strong> protect staff discussions, reports and player data.</li>
+            <li><strong>Teamwork:</strong> support fellow staff and resolve disagreements privately and respectfully.</li>
+          </ul>
+
+          <h4>What the course covers</h4>
+          <ul>
+            <li>Eligibility and appointment</li>
+            <li>Professional conduct toward players and staff</li>
+            <li>Duty standards, including honest use of the duty system</li>
+            <li>Use and abuse of admin powers, and keeping admin knowledge out of roleplay</li>
+            <li>Enforcement: evidence first, proportionality, consistency and documentation</li>
+            <li>Handling reports, tickets and appeals</li>
+            <li>Confidentiality and data protection</li>
+            <li>Anti-corruption rules</li>
+            <li>Behaviour outside the server</li>
+            <li>Anti-harassment, inclusion and safety</li>
+            <li>Events, staff development, violations, resignation and removal</li>
+          </ul>
+
+          <h4>The escalation ladder</h4>
+          <ul>
+            <li><strong>Step 1:</strong> verbal warning or reminder, for minor first offences and new players.</li>
+            <li><strong>Step 2:</strong> official logged warning, for repeat minor offences.</li>
+            <li><strong>Step 3:</strong> short jail, mute or kick, for disruption and minor rule breaks.</li>
+            <li><strong>Step 4:</strong> temporary ban, for serious or repeated offences.</li>
+            <li><strong>Step 5:</strong> permanent ban, for severe violations such as cheating, harassment and exploits.</li>
+          </ul>
+
+          <h4>Violations of the Code</h4>
+          <ul>
+            <li><strong>Minor</strong> (rudeness, late responses): verbal or written warning and coaching.</li>
+            <li><strong>Moderate</strong> (inactivity without notice, favouritism, poor documentation): official warning, strike, duty review or possible demotion.</li>
+            <li><strong>Severe</strong> (abuse of power, leaking data, corruption, harassment, sharing access): immediate removal, permission revocation and possible ban.</li>
+          </ul>
+
+          <h4>The self-check before every action</h4>
+          <ul>
+            <li>Is there a rule that covers this?</li>
+            <li>Do I have evidence?</li>
+            <li>Would I treat anyone else the same way?</li>
+            <li>Is this proportionate?</li>
+            <li>Am I acting out of emotion or bias?</li>
+            <li>Could I explain this to management or the community?</li>
+          </ul>
+          <p>If any answer is no, stop and consult a senior.</p>
+
+          <h4>The examination</h4>
+          <p>Every admin completes a written exam with 15 questions worth 30 marks. The pass mark is 20. It has four sections: multiple choice, true or false, short answer and real-life scenarios.</p>
+        </div>
+      </article>
+    </div></section>
+
+    <section id="roleplay" class="band cold"><div class="wrap">
+      <h2 class="sec">Roleplay</h2>
+      <p>Most of my gaming is roleplay. As Preye_Emmanuel, I play in every area of roleplay, both as a citizen and as an admin.</p>
+      <div class="cast">
+        <div class="char">
+          <h3>Preye_Emmanuel</h3>
+          <p>As a citizen, I live out a character's story and build scenes with other players. As an admin, I help keep the server fair, organised and enjoyable for everyone.</p>
+        </div>
+      </div>
+    </div></section>
+
+    <section id="about" class="band white"><div class="wrap">
+      <h2 class="sec">About</h2>
+      <p>I write under the name King Ruddy and play roleplay games as Preye_Emmanuel. I write novels, short stories, world lore and articles, I created the COC 101 administrator course, and I play every side of roleplay, as a citizen and as an admin. This site is where my writing and my roleplay work live.</p>
+    </div></section>
+
+    <section id="contact" class="band dark"><div class="wrap">
+      <h2 class="sec">Contact</h2>
+      <p>Want to collaborate on a story or a roleplay project? Look for me in game as Preye_Emmanuel.</p>
+    </div></section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 King Ruddy (Preye_Emmanuel). All rights reserved.</div>
+</footer>
+
 </body>
 </html>
